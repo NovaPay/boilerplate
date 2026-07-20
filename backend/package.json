@@ -1,0 +1,51 @@
+{
+  "name": "@boilerplate/backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.11"
+  },
+  "files": [
+    "dist",
+    "migrations"
+  ],
+  "exports": {
+    "./router": {
+      "types": "./src/apps/main-api/router.ts",
+      "import": "./dist/apps/main-api/router.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx bin/migrate.ts",
+    "dev": "tsx watch bin/main-api.ts",
+    "lint": "eslint src bin tests drizzle.config.ts eslint.config.js",
+    "lint:fix": "eslint src bin tests drizzle.config.ts eslint.config.js --fix",
+    "start": "node dist/apps/main-api/index.js",
+    "test": "NODE_ENV=testing node --experimental-test-module-mocks --import tsx --import ./tests/mocks/index.ts --test \"tests/**/*.test.ts\"",
+    "test:integration": "NODE_ENV=testing node --experimental-test-module-mocks --import tsx --import ./tests/mocks/index.ts --test \"tests/integration/**/*.test.ts\"",
+    "test:unit": "NODE_ENV=testing node --experimental-test-module-mocks --import tsx --import ./tests/mocks/index.ts --test \"tests/unit/**/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit"
+  },
+  "dependencies": {
+    "@libsql/client": "0.15.15",
+    "@orpc/server": "1.13.7",
+    "dotenv": "17.3.1",
+    "drizzle-orm": "1.0.0-beta.20",
+    "express": "5.2.1",
+    "winston": "3.19.0",
+    "zod": "4.3.6"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^9.1.0",
+    "@orpc/client": "1.13.7",
+    "@types/express": "5.0.6",
+    "@types/node": "24.11.2",
+    "drizzle-kit": "1.0.0-beta.20",
+    "eslint": "^10.7.0",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3"
+  }
+}

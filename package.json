@@ -1,0 +1,22 @@
+{
+  "name": "fullstack-sqlite-boilerplate",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.32.1",
+  "engines": {
+    "node": ">=24.11"
+  },
+  "scripts": {
+    "build": "pnpm --filter @boilerplate/backend build && pnpm --filter @boilerplate/frontend build",
+    "db:generate": "pnpm --filter @boilerplate/backend db:generate",
+    "db:migrate": "pnpm --filter @boilerplate/backend db:migrate",
+    "dev": "pnpm --parallel --filter @boilerplate/backend --filter @boilerplate/frontend dev",
+    "lint": "pnpm --filter @boilerplate/backend lint",
+    "lint:fix": "pnpm --filter @boilerplate/backend lint:fix",
+    "test": "pnpm --filter @boilerplate/backend test",
+    "test:integration": "pnpm --filter @boilerplate/backend test:integration",
+    "test:unit": "pnpm --filter @boilerplate/backend test:unit",
+    "typecheck": "pnpm --filter @boilerplate/backend typecheck && pnpm --filter @boilerplate/frontend typecheck"
+  }
+}

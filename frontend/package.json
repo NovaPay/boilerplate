@@ -1,0 +1,29 @@
+{
+  "name": "@boilerplate/frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.11"
+  },
+  "scripts": {
+    "build": "vue-tsc --noEmit && vite build",
+    "dev": "vite",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@boilerplate/backend": "workspace:*",
+    "@orpc/client": "1.13.7",
+    "@orpc/server": "1.13.7",
+    "vue": "3.5.24"
+  },
+  "devDependencies": {
+    "@types/node": "24.11.2",
+    "@vitejs/plugin-vue": "6.0.1",
+    "@vue/tsconfig": "0.8.1",
+    "typescript": "5.9.3",
+    "vite": "7.2.4",
+    "vue-tsc": "3.1.4"
+  }
+}
